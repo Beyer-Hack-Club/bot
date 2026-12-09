@@ -200,7 +200,13 @@ public class ModalListener extends ListenerAdapter {
             event.getHook().sendMessageEmbeds(embedBuilder.build()).setEphemeral(true).queue();
 
         } catch (URISyntaxException | InterruptedException | IOException e) {
-            throw new RuntimeException(e);
+            logger.error("An error has occured! " + e.getMessage() + "\n" + e.getStackTrace());
+            EmbedBuilder eb = new EmbedBuilder();
+            eb.setTitle("An error has occured!");
+            eb.setDescription("An error has occurred whilst attempting to submit a meeting log! " + e.getMessage());
+            eb.setColor(Color.RED);
+            eb.setFooter("Beyer Hack Club", Assets.getLogo());
+            event.getHook().sendMessageEmbeds(eb.build()).setEphemeral(true).queue();
         }
     }
 
